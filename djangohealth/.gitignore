@@ -1,0 +1,5 @@
+/media
+/settings
+/db.sqlite3
+/migrations
+/manage.py

@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'app/signup.css' %}">
+</head>
+<body>
+   <div class="form-container">
+    <h2>SignUp</h2>
+    
+         {% if error %} 
+        <p class="error">{{error}}</p>
+        {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="email" placeholder="Email" required>
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="text" name="password" placeholder="Password" required>
+        <input type="text" name="confirm_password" placeholder="Confirm Password" required>
+        <button type="submit">Confirm</button>
+
+
+
+
+        
+
+    </form>
+
+    </div>
+
+    
+</body>
+</html>  

@@ -1,0 +1,132 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food List</title>
+    <link rel="stylesheet" href="{% static 'app/food.css' %}">
+</head>
+<body>
+
+    <!-- نوار ابزار با لوگوها و جستجو -->
+    <div class="toolbar">
+        <a href="{% url 'logout' %}" class="toolbar-icon">
+            <img src="/media/logout.svg" alt="logout">
+        </a>
+        <form method="GET" class="search-form">
+            <input type="text" name="search_food" placeholder="Search food...">
+            <button type="submit">search</button>
+        </form>
+        <a href="{% url 'box' %}" class="toolbar-icon">
+            <img src="/media/box.svg" alt="box">
+        </a>
+    </div>
+
+    <div class="food_list">
+        {% for food in foods %}
+            <div class="food" data-food-name="{{ food.name }}">
+                <img src="{{ food.image.url }}" alt="{{ food.name }}">
+                <p><strong>{{ food.name }}</strong></p>
+                <p>{{ food.describtion }}</p>
+                <div class="food_informations">
+                    <p>Calories: {{ food.calories }} KC</p>
+                    <p>Carbohydrate: {{ food.carb }}</p>
+                    <p>Protein: {{ food.protein }}</p>
+                    <p>Fat: {{ food.fat }}</p>
+                </div>
+                <button type="button" class="add-to-box-btn" data-food-name="{{ food.name }}">add</button>
+            </div>
+        {% empty %}
+            <p class="no-food">No food found.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Modal (popup) for adding to box -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Add to Diet Box</h3>
+            <input type="hidden" id="selectedFoodName" value="">
+            <div class="box-list">
+                <p>Current Boxes:</p>
+                {% if box %}
+                <input type="text" class="inputic" id="global_food_amount" placeholder="How many g+?" required>
+                {% else %}
+                <p>no box yet</p>
+                {% endif %}
+                {% for b in box %}
+                    <form method="POST" action="" class="box-form" data-box-name="{{ b.name }}" onsubmit="copyAmount(event)">
+                        {% csrf_token %}
+                        <input type="hidden" name="food_name" value="">
+                        <input type="hidden" name="box_name" value="{{ b.name }}">
+                        <input type="hidden" name="food_amount" id="hidden_amount_{{ b.id }}" value="">
+                        {% if b in context %}
+                            <button type="submit" class="green">{{ b.name }}</button>
+                        {% else %}
+                            <button type="submit" class="box-item">{{ b.name }}</button>
+                        {% endif %}
+                    </form>
+                {% endfor %}
+            </div>
+            <div class="create-box-form">
+                <p>Make a new diet box</p>
+                <form method="POST" action="" id="createBoxForm">
+                    {% csrf_token %}
+                    <input type="text" name="food_amount" placeholder="How many g+?" required>
+                    <input type="text" name="add_box" placeholder="Box name:" required>
+                    <input type="hidden" name="food_name" id="create_food_name" value="">
+                    <button type="submit">create</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyAmount(event) {
+            event.preventDefault();
+            const globalAmount = document.getElementById('global_food_amount').value;
+            if (!globalAmount) {
+                alert('Please enter amount of food');
+                return;
+            }
+            const form = event.target.closest('form');
+            const hiddenField = form.querySelector('input[name="food_amount"]');
+            if (hiddenField) hiddenField.value = globalAmount;
+            form.submit();
+        }
+    </script>
+    <script>
+        const modal = document.getElementById('modal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        let currentFoodName = '';
+
+        function openModal(foodName) {
+            currentFoodName = foodName;
+            document.getElementById('selectedFoodName').value = foodName;
+            document.querySelectorAll('.box-form').forEach(form => {
+                const hiddenInput = form.querySelector('input[name="food_name"]');
+                if (hiddenInput) hiddenInput.value = foodName;
+            });
+            document.getElementById('create_food_name').value = foodName;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        document.querySelectorAll('.add-to-box-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const foodName = btn.getAttribute('data-food-name');
+                openModal(foodName);
+            });
+        });
+
+        closeModalBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>

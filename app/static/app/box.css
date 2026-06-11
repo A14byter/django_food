@@ -1,0 +1,271 @@
+/* ------------------------------- */
+/* ریست و فونت پایه */
+/* ------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f0f4f8;
+    color: #1e293b;
+    padding: 2rem;
+    line-height: 1.4;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #0f172a;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+/* ------------------------------- */
+/* کانتینر اصلی باکس‌ها */
+/* ------------------------------- */
+.box_container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* ------------------------------- */
+/* هر کارت باکس */
+/* ------------------------------- */
+.box {
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.2s ease;
+    border: 1px solid #e2e8f0;
+    position: relative;
+}
+
+/* ---------- دکمه حذف کل باکس (بالای جدول) ---------- */
+.box > form {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+}
+
+.box > form button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, opacity 0.2s;
+    opacity: 0.7;
+}
+
+.box > form button:hover {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+.box > form button img {
+    width: 28px;
+    height: 28px;
+    display: block;
+}
+
+/* ---------- هدر باکس (جدول ستون‌ها) ---------- */
+/* 6 ستون: Food, Amount, Calories, Fat, Protein, Carb */
+.box_top {
+    display: grid;
+    grid-template-columns: 2fr 0.9fr 0.8fr 0.8fr 0.8fr 0.8fr;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: white;
+    font-weight: 600;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid #334155;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.box_top div {
+    text-align: center;
+}
+
+.box_top div:first-child {
+    text-align: left;
+}
+
+/* ---------- هر ردیف غذا ---------- */
+/* 6 ستون اطلاعات + 1 ستون برای دکمه حذف (auto) */
+.food {
+    display: grid;
+    grid-template-columns: 2fr 0.9fr 0.8fr 0.8fr 0.8fr 0.8fr auto;
+    align-items: center;
+    padding: 0.8rem 1.2rem;
+    border-bottom: 1px solid #eef2f6;
+    transition: background 0.1s ease;
+}
+
+.food:hover {
+    background-color: #f8fafc;
+}
+
+/* ستون نام و تصویر */
+.food div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-align: left;
+    font-weight: 500;
+}
+
+.food img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #f1f5f9;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* سایر ستون‌های عددی (به جز ستون آخر که دکمه است) */
+.food div:not(:first-child):not(:last-child) {
+    text-align: center;
+    color: #334155;
+    font-weight: 500;
+}
+
+/* ---------- دکمه حذف هر غذا (ستون آخر) ---------- */
+.food form {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.food form button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, opacity 0.2s;
+    opacity: 0.6;
+}
+
+.food form button:hover {
+    transform: scale(1.15);
+    opacity: 1;
+}
+
+.food form button img {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+/* ---------- بخش جمع کل (فوتر) ---------- */
+/* برای هماهنگی با هدر، 6 ستون (مقدار Amount معمولاً خالی یا خط تیره است) */
+.sum_box {
+    display: grid;
+    grid-template-columns: 2fr 0.9fr 0.8fr 0.8fr 0.8fr 0.8fr;
+    background: #fef9e3;
+    padding: 1rem 1.2rem;
+    font-weight: 800;
+    border-top: 2px solid #fde047;
+    color: #854d0e;
+}
+
+.sum_box div:first-child {
+    text-align: left;
+    font-size: 1rem;
+}
+
+.sum_box div:first-child p {
+    margin: 0;
+    background: #fef08a;
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+}
+
+.sum_box div:not(:first-child) {
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* ------------------------------- */
+/* واکنش‌گرایی برای موبایل و تبلت */
+/* ------------------------------- */
+@media (max-width: 850px) {
+    body {
+        padding: 1rem;
+    }
+
+    .box_top, .sum_box {
+        grid-template-columns: 1.5fr 0.8fr 0.7fr 0.7fr 0.7fr 0.7fr;
+        gap: 0.5rem;
+        padding: 0.8rem;
+    }
+
+    .food {
+        grid-template-columns: 1.5fr 0.8fr 0.7fr 0.7fr 0.7fr 0.7fr auto;
+        gap: 0.5rem;
+        padding: 0.8rem;
+    }
+
+    .food div:first-child {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+
+    .food img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .box > form button img {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .box_top, .food, .sum_box {
+        font-size: 0.75rem;
+        padding: 0.6rem;
+    }
+
+    .food form button img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .sum_box div:not(:first-child) {
+        font-size: 0.85rem;
+    }
+
+    .box_top {
+        font-size: 0.7rem;
+    }
+}
+
+/* ------------------------------- */
+/* حالت خالی (در صورت نبود غذا) */
+/* ------------------------------- */
+.box:has(.food:only-child) .food:only-child {
+    justify-content: center;
+    color: #94a3b8;
+}

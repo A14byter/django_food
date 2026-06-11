@@ -1,0 +1,35 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'app/login.css' %}">
+</head>
+<body>
+    <div class="form-container">
+        <h2>LogIn</h2>
+
+        {% if error %}
+            <p class="error">{{error}}</p>
+            {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="email" placeholder="email" required>
+            <input type="password" name="password" placeholder="password" required>
+            <button type="submit">confirm</button>
+
+
+
+        </form>
+
+
+
+    </div>
+    
+</body>
+</html>

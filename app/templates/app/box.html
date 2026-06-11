@@ -1,0 +1,94 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'app/box.css' %}">
+</head>
+<body>
+
+    <h1>Box</h1>
+
+    <div class="box_container">
+        {% for box in boxes %}
+
+            <div class="box">
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="box_id" value="{{box.id}}">
+                    <button type="submit">
+                        <img src="/media/delete2.png" >
+                    </button>
+                    
+                </form>
+                <div class="box_top">
+                    <div><p>Food</p></div>
+                    <div><p>Amount</p></div>
+                    
+                    <div> <p>Calories</p></div>
+                    <div> <p>Fat</p></div>
+                    <div> <p>Protein</p></div>
+                    <div><p>Carbohidrath</p></div>
+                </div>
+                {% for food in box.food.all %}
+               
+                
+                <div class="food">
+                
+                    <div > {{food.name}}
+                        <img src="{{food.image.url}}" alt="">
+                    </div>
+
+                 {% for key , value in box.amount.items %}
+                 {% if key == food.name %}
+                 <div><p>{{value}} g</p></div>
+                  {% endif %}
+                {% endfor %}
+
+                    
+                    {% for key , value in constent.items %}
+                    {% if key.0 == box.id and key.1 == food.name %}
+                    <div>{{value.0}}</div>
+                    <div>{{value.1}}</div>
+                    <div>{{value.2}}</div>
+                    <div>{{value.3}}</div>
+                    {% endif %}
+                    {% endfor %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="food_id" value="{{food.id}}">
+                        <input type="hidden" name="food_box_id" value="{{box.id}}">
+                        <button type="submit">
+                            <img src="/media/delete2.png" >
+                        </button>
+                    </form>
+                </div>
+                {% endfor %}
+                
+                {% for total in total_box %}
+                {% if total.box == box %}
+                <div class="sum_box">
+                    <div><p>total</p></div>
+                    <div>-</div>
+                    <div>{{total.calories}} g</div>
+                    <div>{{total.fat}} g</div>
+                    <div>{{total.protein}} g</div>
+                    <div>{{total.carb}} g</div>
+                </div>
+                {% endif %}
+                {% endfor %}
+
+
+
+
+            </div>
+        {% endfor %}
+
+    </div>
+    
+    
+</body>
+</html>                       
